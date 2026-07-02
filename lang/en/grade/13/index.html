@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunQ - Grade <span id="gradeNumDisplay"></span> Lesson</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+        .navbar {
+            width: 100%;
+            padding: 10px 0;
+            background: #6a11cb;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .back-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-title {
+            font-size: 1.3rem;
+            flex: 1;
+            text-align: center;
+            margin-right: 40px;
+        }
+        .lesson-container {
+            max-width: 800px;
+            width: 100%;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .lesson-header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .lesson-title {
+            font-size: 1.8rem;
+            color: #6a11cb;
+            margin: 0 0 10px;
+            text-align: center;
+        }
+        .lesson-desc {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .lesson-content, .quiz-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .example {
+            background: #f0f0ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #6a11cb;
+        }
+        .quiz-title {
+            font-size: 1.4rem;
+            color: #6a11cb;
+            margin: 0 0 15px;
+        }
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+        .option:hover {
+            background: #f0f0ff;
+            border-color: #6a11cb;
+        }
+        .option.selected {
+            background: #6a11cb;
+            color: white;
+            border-color: #6a11cb;
+        }
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        .option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        .feedback.wrong {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        .check-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #6a11cb, #8f94fb);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: block;
+        }
+        .completion {
+            text-align: center;
+            padding: 20px;
+            background: #4caf50;
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <span class="back-btn" onclick="location.href='/lang/en/choose-grade'">
+            <span class="material-icons-round">arrow_back</span>
+        </span>
+        <span class="nav-title">Grade <span id="gradeNumNav"></span> - FunQ</span>
+    </div>
+    
+    <div class="lesson-container">
+        <div class="lesson-header">
+            <h1 class="lesson-title" id="lessonTitle"></h1>
+            <p class="lesson-desc" id="lessonDesc"></p>
+        </div>
+        
+        <div class="lesson-content">
+            <div class="content-text" id="lessonContent"></div>
+            <div class="example" id="exampleBox"></div>
+        </div>
+        
+        <div class="quiz-section">
+            <h2 class="quiz-title">Quick Quiz</h2>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback"></div>
+            <button class="check-btn" onclick="checkAnswer()">Check Answer</button>
+            <div class="completion" id="completion">
+                <h3>Well Done! 🎉</h3>
+                <p>You completed this lesson!</p>
+                <button onclick="location.href='/lang/en/choose-grade'" style="margin-top:10px;padding:8px 20px;border:none;border-radius:15px;cursor:pointer;">Back to Grades</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const grade = window.location.pathname.split('/').pop();
+        
+        document.getElementById('gradeNumDisplay').textContent = grade;
+        document.getElementById('gradeNumNav').textContent = grade;
+        
+        const lessons = {
+            '1': { title: "Addition Basics", desc: "Learn to add numbers up to 10", content: "Addition combines two numbers to find their total. The plus sign (+) shows addition. For example: 2 + 3 = 5", example: "Example: If you have 2 apples and get 3 more, you have 2 + 3 = 5 apples total!", question: "What is 4 + 3?", options: ["6", "7", "8", "5"], answer: 1 },
+            '2': { title: "Subtraction Basics", desc: "Learn to subtract numbers up to 10", content: "Subtraction finds the difference between numbers. The minus sign (-) shows subtraction. For example: 5 - 2 = 3", example: "Example: If you have 5 candies and eat 2, you have 5 - 2 = 3 candies left!", question: "What is 6 - 2?", options: ["3", "4", "5", "2"], answer: 0 },
+            '3': { title: "Multiplication Tables", desc: "Introduction to multiplication", content: "Multiplication is repeated addition. 3 × 4 means 3 added 4 times: 3 + 3 + 3 + 3 = 12", example: "Example: 3 groups of 4 apples = 3 × 4 = 12 apples", question: "What is 3 × 3?", options: ["6", "9", "12", "3"], answer: 1 },
+            '4': { title: "Division Basics", desc: "Learn to divide numbers", content: "Division splits a number into equal parts. 12 ÷ 3 = 4 means 12 split into 3 parts gives 4 each", example: "Example: 12 cookies shared between 3 friends = 12 ÷ 3 = 4 cookies each", question: "What is 8 ÷ 2?", options: ["2", "3", "4", "6"], answer: 2 },
+            '5': { title: "Fractions Introduction", desc: "Understanding parts of a whole", content: "Fractions show parts of a whole. 1/2 means 1 part of 2 equal parts. 3/4 means 3 parts of 4 equal parts", example: "Example: Cut a pizza into 4 pieces, eating 1 piece = 1/4 of pizza", question: "What fraction is 2 out of 4?", options: ["1/2", "1/4", "2/4", "3/4"], answer: 0 },
+            '6': { title: "Decimal Basics", desc: "Introduction to decimals", content: "Decimals represent parts of a whole using powers of 10. 0.5 = half, 0.25 = quarter", example: "Example: 2.5 means 2 whole and 5 tenths", question: "What is 0.5 + 0.25?", options: ["0.65", "0.75", "0.85", "0.5"], answer: 1 },
+            '7': { title: "Basic Algebra", desc: "Simple equations with variables", content: "Algebra uses letters (variables) to represent unknown numbers. Solve for x in equations", example: "Example: x + 3 = 7 means x = 4", question: "If x + 5 = 12, what is x?", options: ["5", "7", "8", "12"], answer: 2 },
+            '8': { title: "Geometry Shapes", desc: "Properties of shapes", content: "Geometry studies shapes, sizes, and properties. Common shapes: triangle (3 sides), square (4 sides), circle (no corners)", example: "Example: A square has 4 equal sides and 4 right angles", question: "How many sides does a triangle have?", options: ["2", "3", "4", "5"], answer: 1 },
+            '9': { title: "Area of Rectangle", desc: "Calculate area of rectangles", content: "Area of rectangle = length × width. The formula finds space inside the shape", example: "Example: Rectangle 5cm × 3cm has area = 5 × 3 = 15 sq cm", question: "Area of 6 × 4 rectangle?", options: ["10", "24", "12", "20"], answer: 1 },
+            '10': { title: "Perimeter", desc: "Calculate perimeter of shapes", content: "Perimeter is the total distance around a shape. For rectangle: 2 × (length + width)", example: "Example: Rectangle 5 × 3 has perimeter = 2(5+3) = 16 units", question: "Perimeter of 4 × 3 rectangle?", options: ["7", "12", "16", "8"], answer: 2 },
+            '11': { title: "Statistics", desc: "Mean, median, mode", content: "Statistics summarizes data. Mean = average, Median = middle value, Mode = most frequent", example: "Example: 2,4,4,6,8 → Mode=4, Median=4, Mean=4.8", question: "Mean of 2, 4, 6?", options: ["3", "4", "6", "5"], answer: 3 },
+            '12': { title: "Pythagoras Theorem", desc: "a² + b² = c²", content: "In right triangles: a² + b² = c² where c is the hypotenuse", example: "Example: Triangle 3,4,5: 3² + 4² = 9 + 16 = 25 = 5²", question: "If a=3, b=4, find c", options: ["5", "7", "9", "12"], answer: 0 },
+            '13': { title: "Trigonometry", desc: "Sine, Cosine, Tangent", content: "Trigonometry studies triangle ratios: sin = opposite/hypotenuse, cos = adjacent/hypotenuse", example: "Example: sin(30°) = 0.5 in a right triangle", question: "sin(90°) = ?", options: ["0", "0.5", "1", "undefined"], answer: 2 }
+        };
+
+        function loadLesson() {
+            const lesson = lessons[grade] || lessons['1'];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonDesc').textContent = lesson.desc;
+            document.getElementById('lessonContent').textContent = lesson.content;
+            document.getElementById('exampleBox').textContent = lesson.example;
+            document.getElementById('question').textContent = lesson.question;
+            
+            const opts = document.getElementById('options');
+            opts.innerHTML = '';
+            lesson.options.forEach((opt, i) => {
+                opts.innerHTML += `<div class="option" onclick="selectOption(${i})">${opt}</div>`;
+            });
+        }
+
+        let selected = null;
+        function selectOption(i) {
+            document.querySelectorAll('.option').forEach((el, idx) => {
+                el.classList.toggle('selected', idx === i);
+            });
+            selected = i;
+        }
+
+        function checkAnswer() {
+            if (selected === null) return;
+            const lesson = lessons[grade] || lessons['1'];
+            const feedback = document.getElementById('feedback');
+            
+            document.querySelectorAll('.option').forEach((el, i) => {
+                if (i === lesson.answer) el.classList.add('correct');
+                if (i === selected && selected !== lesson.answer) el.classList.add('wrong');
+            });
+            
+            if (selected === lesson.answer) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = "Correct! 🎉";
+                setTimeout(() => document.getElementById('completion').style.display = 'block', 1000);
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.textContent = "Try again! The answer is " + lesson.options[lesson.answer];
+            }
+        }
+
+        loadLesson();
+    </script>
+</body>
+</html>

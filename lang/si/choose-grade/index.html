@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunQ - ශ්‍රේණිය තෝරන්න</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .navbar {
+            width: 100%;
+            padding: 10px 0;
+            background: #6a11cb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .back-btn {
+            font-size: 2rem;
+            cursor: pointer;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-title {
+            font-size: 1.5rem;
+            flex: 1;
+            text-align: center;
+            margin-right: 40px;
+        }
+        .grade-gif {
+            width: 200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            margin: 30px 0;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .grade-title {
+            font-size: 1.8rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
+        }
+        .grade-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            max-width: 800px;
+        }
+        .grade-btn {
+            padding: 12px 22px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #43cea2, #185a9d);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-width: 120px;
+        }
+        .grade-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <span class="back-btn" onclick="location.href='/'">
+            <span class="material-icons-round">arrow_back</span>
+        </span>
+        <span class="nav-title">FunQ - සිංහල පාඩම්</span>
+    </div>
+    <img src="https://funq.vercel.app/funq-logo.svg" alt="Logo" class="grade-gif">
+    <p class="grade-title">ඔබේ ශ්‍රේණිය තෝරන්න:</p>
+    <div class="grade-buttons" id="gradeButtons"></div>
+    <script>
+        const grades = [1,2,3,4,5,6,7,8,9,10,11,12,13];
+        const container = document.getElementById('gradeButtons');
+        grades.forEach(g => {
+            container.innerHTML += `<button class="grade-btn" onclick="location.href='grade/${g}'">${g} ශ්‍රේණිය</button>`;
+        });
+    </script>
+</body>
+</html>

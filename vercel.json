@@ -1,6 +1,8 @@
 {
   "rewrites": [
-    { "source": "/lang/si/choose-grade", "destination": "/sinhala.html" },
-    { "source": "/lang/en/choose-grade", "destination": "/english.html" }
+    { "source": "/lang/si/choose-grade", "destination": "/lang/si/choose-grade/index.html" },
+    { "source": "/lang/en/choose-grade", "destination": "/lang/en/choose-grade/index.html" },
+    { "source": "/lang/si/grade/:id", "destination": "/lang/si/grade/:id/index.html" },
+    { "source": "/lang/en/grade/:id", "destination": "/lang/en/grade/:id/index.html" }
   ]
 }

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunQ - <span id="gradeNumDisplay"></span> ශ්‍රේණිය</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+        .navbar {
+            width: 100%;
+            padding: 10px 0;
+            background: #6a11cb;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .back-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-title {
+            font-size: 1.3rem;
+            flex: 1;
+            text-align: center;
+            margin-right: 40px;
+        }
+        .lesson-container {
+            max-width: 800px;
+            width: 100%;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .lesson-header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .lesson-title {
+            font-size: 1.6rem;
+            color: #6a11cb;
+            margin: 0 0 10px;
+            text-align: center;
+        }
+        .lesson-desc {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .lesson-content, .quiz-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .example {
+            background: #f0f0ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #6a11cb;
+        }
+        .quiz-title {
+            font-size: 1.4rem;
+            color: #6a11cb;
+            margin: 0 0 15px;
+        }
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+        .option:hover {
+            background: #f0f0ff;
+            border-color: #6a11cb;
+        }
+        .option.selected {
+            background: #6a11cb;
+            color: white;
+            border-color: #6a11cb;
+        }
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        .option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        .feedback.wrong {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        .check-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #6a11cb, #8f94fb);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: block;
+        }
+        .completion {
+            text-align: center;
+            padding: 20px;
+            background: #4caf50;
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <span class="back-btn" onclick="location.href='/lang/si/choose-grade'">
+            <span class="material-icons-round">arrow_back</span>
+        </span>
+        <span class="nav-title"><span id="gradeNumNav"></span> ශ්‍රේණිය - FunQ</span>
+    </div>
+    
+    <div class="lesson-container">
+        <div class="lesson-header">
+            <h1 class="lesson-title" id="lessonTitle"></h1>
+            <p class="lesson-desc" id="lessonDesc"></p>
+        </div>
+        
+        <div class="lesson-content">
+            <div class="content-text" id="lessonContent"></div>
+            <div class="example" id="exampleBox"></div>
+        </div>
+        
+        <div class="quiz-section">
+            <h2 class="quiz-title">කුඩා ප්‍රශ්නයක්</h2>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback"></div>
+            <button class="check-btn" onclick="checkAnswer()">පිළිබඳින්න</button>
+            <div class="completion" id="completion">
+                <h3>අතිශය සාර්ථකයි! 🎉</h3>
+                <p>ඔබ මෙම පාඩම සාර්ථකව ඉගෙන ගත්තේය!</p>
+                <button onclick="location.href='/lang/si/choose-grade'" style="margin-top:10px;padding:8px 20px;border:none;border-radius:15px;cursor:pointer;">ශ්‍රේණි වෙත ආපසු</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const grade = window.location.pathname.split('/').pop();
+        
+        document.getElementById('gradeNumDisplay').textContent = grade;
+        document.getElementById('gradeNumNav').textContent = grade;
+        
+        const lessons = {
+            '1': { title: "දහනා මූලික", desc: "අක්කර 10 දක්වා දහනා ඉගෙන ගන්න", content: "දහනා දෙයියා හෝ කීයක් සංඥගත කරයි. උදා: 2 + 3 = 5", example: "උදාහරණය: 2 ඇපල් ගණන කීයක් ති่යේදී 3 ඇපල් එකතු කර ගණන 5 ඇපල් වේ", question: "4 + 3 කියන්නේ?", options: ["6", "7", "8", "5"], answer: 1 },
+            '2': { title: "අඩු කිරීම", desc: "අක්කර 10 දක්වා අඩු කිරීම", content: "අඩු කිරීම දෙයියාක් හෝ වැඩි ගණනක් අඩු කරයි. උදා: 5 - 2 = 3", example: "උදාහරණය: 5 චීක්‍රිය කීයක් ති่යේදී 2 කැමරණ කර 3 චීක්‍රිය ඉතිරි වේ", question: "6 - 2 කියන්නේ?", options: ["3", "4", "5", "2"], answer: 0 },
+            '3': { title: "ගුණ ගණනය", desc: "ගුණ සහ ගුණ වගුව", content: "ගුණ කිහිප වතාවක් එකතු කිරීමයි. 3 × 4 = 12", example: "උදාහරණය: 3 කණ්ණාවක 4 ඇපල් = 3 × 4 = 12 ඇපල්", question: "3 × 3 කියන්නේ?", options: ["6", "9", "12", "3"], answer: 1 },
+            '4': { title: "වට කිරීම", desc: "සකස් කිරීම ඉගෙන ගන්න", content: "වට කිරීම දෙයියා හෝ වැඩි ගණනක් සකස් කරයි. 12 ÷ 3 = 4", example: "උදාහරණය: 12 ඇපල් 3 මහත්‍ය අතර විනා 3 ඇපල් එක කර ගණන කරයි", question: "8 ÷ 2 කියන්නේ?", options: ["2", "3", "4", "6"], answer: 2 },
+            '5': { title: "භාග පාඩම", desc: "භාග සහ එය භාවිතා කිරීම", content: "භාග එක් පිංකුවක කොටස් පෙන්වයි. 1/2 කියන්නේ 2 කොටස් නියම 1 කොටසක්", example: "උදාහරණය: 4 ට පිඟුණු කර 1 තැන ගැනීම = 1/4 පිඟුණ", question: "2 කොටස් 4 දෙයියාක් භාගය?", options: ["1/2", "1/4", "2/4", "3/4"], answer: 0 },
+            '6': { title: "දෙවල් ගණන", desc: "දෙවල් ස්ථාන දැක්වීම", content: "දෙවල් කිහිප කොටස් දෙවල් පදනම භාවිතා කර දක්වයි", example: "උදාහරණය: 2.5 කියන්නේ 2 සම්පූර්ණ සහ 5 දෙවල්", question: "0.5 + 0.25 කියන්නේ?", options: ["0.65", "0.75", "0.85", "0.5"], answer: 1 },
+            '7': { title: "ජාතික ගණිතය", desc: "සරල සමීපත් සහ එය භාවිතා කිරීම", content: "ජාතික ගණිතය අඥභාව ගණන නියම කර ගනී", example: "උදාහරණය: x + 3 = 7 නම් x = 4", question: "x + 5 = 12 නම් x කියන්නේ?", options: ["5", "7", "8", "12"], answer: 2 },
+            '8': { title: "භෞතික විද්‍යාව", desc: "ආකෘති හා ස්වභාව", content: "භෞතික විද්‍යාව ආකෘති, ප්‍රමාණ අධ්‍යයනය කරයි", example: "උදාහරණය: ත්‍රයාකාර 3 දෙයියා සහ 4 කොන්දේ ඇත", question: "ත්‍රයාකාරයේ දෙයියා කීයක්?", options: ["2", "3", "4", "5"], answer: 1 },
+            '9': { title: "වටිනා ගණනය", desc: "වයර් වටිනා", content: "වයර් වටිනා = දිග × පළල", example: "උදා: 5cm × 3cm වයර් = 15 සෙන්ටිමීටර", question: "6 × 4 වයර් වටිනා?", options: ["10", "24", "12", "20"], answer: 1 },
+            '10': { title: "පරිමාණ", desc: "පරිමාණ ගණනය", content: "පරිමාණ ආකෘතිවල දා perimeter = 2(දිග + පළල)", example: "උදා: 5 × 3 වයර් = 16 ඒකක", question: "4 × 3 වයර් පරිමාණය?", options: ["7", "12", "16", "8"], answer: 2 },
+            '11': { title: "සංඛ්‍යා විද්‍යාව", desc: "මධ්‍යගත, මාධ්‍යගත, උඩලං", content: "සංඛ්‍යා විද්‍යාව දත්‍ය විශේෂණය කර ගනී", example: "උදා: 2,4,4,6,8 → උඩලං=4, මාධ්‍යගත=4", question: "2, 4, 6 මධ්‍යගතය?", options: ["3", "4", "6", "5"], answer: 3 },
+            '12': { title: "පාතාගතියා පරිමාණ", desc: "ආතිතිය පරිමාණ", content: "ආතිතිය පරිමාණ: a² + b² = c² (c හිතුපොතේස්)", example: "උදා: 3,4,5 ත්‍රයාකාරය: 3² + 4² = 25 = 5²", question: "a=3, b=4 නම් c කියන්නේ?", options: ["5", "7", "9", "12"], answer: 0 },
+            '13': { title: "කෝණ ගණිතය", desc: "සයින්, කොසයින්, ටැන්ගෙන්", content: "කෝණ ගණිතය ත්‍රයාකාර අනුපමා ගණනය කර ගනී", example: "උදා: sin(30°) = 0.5", question: "sin(90°) කියන්නේ?", options: ["0", "0.5", "1", "නැත"], answer: 2 }
+        };
+
+        function loadLesson() {
+            const lesson = lessons[grade] || lessons['1'];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonDesc').textContent = lesson.desc;
+            document.getElementById('lessonContent').textContent = lesson.content;
+            document.getElementById('exampleBox').textContent = lesson.example;
+            document.getElementById('question').textContent = lesson.question;
+            
+            const opts = document.getElementById('options');
+            opts.innerHTML = '';
+            lesson.options.forEach((opt, i) => {
+                opts.innerHTML += `<div class="option" onclick="selectOption(${i})">${opt}</div>`;
+            });
+        }
+
+        let selected = null;
+        function selectOption(i) {
+            document.querySelectorAll('.option').forEach((el, idx) => {
+                el.classList.toggle('selected', idx === i);
+            });
+            selected = i;
+        }
+
+        function checkAnswer() {
+            if (selected === null) return;
+            const lesson = lessons[grade] || lessons['1'];
+            const feedback = document.getElementById('feedback');
+            
+            document.querySelectorAll('.option').forEach((el, i) => {
+                if (i === lesson.answer) el.classList.add('correct');
+                if (i === selected && selected !== lesson.answer) el.classList.add('wrong');
+            });
+            
+            if (selected === lesson.answer) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = "සාර්ථකයි! 🎉";
+                setTimeout(() => document.getElementById('completion').style.display = 'block', 1000);
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.textContent = "නැවත උත්සාහ කරන්න! පිළිතුර: " + lesson.options[lesson.answer];
+            }
+        }
+
+        loadLesson();
+    </script>
+</body>
+</html>
